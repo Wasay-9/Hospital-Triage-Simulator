@@ -66,6 +66,25 @@ string priorityName(int priority) {
     if (priority == 4) return "GREEN (Standard)";
     return "BLUE (Non-urgent)";
 }
+// ---------- FUNCTION 4: sort patients, most urgent first ----------
+void sortPatients(Patient *arr, int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            Patient *a = arr + j;
+            Patient *b = arr + j + 1;
+
+            bool swapNeeded = false;
+            if (a->priority > b->priority) swapNeeded = true;
+            else if (a->priority == b->priority && a->score < b->score) swapNeeded = true;
+
+            if (swapNeeded) {
+                Patient temp = *a;
+                *a = *b;
+                *b = temp;
+            }
+        }
+    }
+}
 
 // ---------- MAIN: test with 3 sample patients ----------
 int main() {
@@ -81,6 +100,10 @@ int main() {
         p->score = calculateScore(p);
         p->priority = getPriority(p->score);
     }
+
+    
+    // Sort so the most urgent patient is first
+    sortPatients(patients, 3);
 
     // Print results
     cout << left << setw(5) << "ID" << setw(10) << "Name"

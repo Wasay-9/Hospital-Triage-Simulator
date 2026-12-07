@@ -85,7 +85,55 @@ void sortPatients(Patient *arr, int n) {
         }
     }
 }
+// ---------- FUNCTION 5: print the waiting queue ----------
+void printQueue(const Patient *arr, int n) {
+    cout << left << setw(5) << "ID" << setw(10) << "Name"
+         << setw(6) << "Age" << setw(8) << "Score" << "Priority" << endl;
+    cout << "-------------------------------------------" << endl;
+    for (int i = 0; i < n; i++) {
+        const Patient *p = arr + i;
+        cout << left << setw(5) << p->id << setw(10) << p->name
+             << setw(6) << p->age << setw(8) << p->score
+             << p->priority << " - " << priorityName(p->priority) << endl;
+    }
+}
 
+// ---------- FUNCTION 6: treat the most urgent patient ----------
+void treatNext(Patient *arr, int *n) {
+    if (*n == 0) {
+        cout << "No patients waiting." << endl;
+        return;
+    }
+    cout << "Treating: " << arr->name << " - " << priorityName(arr->priority) << endl;
+
+    // shift everyone forward by one place
+    for (int i = 0; i < *n - 1; i++) {
+        *(arr + i) = *(arr + i + 1);
+    }
+    (*n)--;
+}
+
+// ---------- FUNCTION 7: statistics ----------
+void showStatistics(const Patient *arr, int n) {
+    int counts[5] = {0, 0, 0, 0, 0};
+    int totalScore = 0;
+
+    for (int i = 0; i < n; i++) {
+        counts[(arr + i)->priority - 1]++;
+        totalScore += (arr + i)->score;
+    }
+
+    cout << "\n=== Statistics ===" << endl;
+    cout << "Patients waiting : " << n << endl;
+    cout << "RED (Immediate)  : " << counts[0] << endl;
+    cout << "ORANGE           : " << counts[1] << endl;
+    cout << "YELLOW           : " << counts[2] << endl;
+    cout << "GREEN            : " << counts[3] << endl;
+    cout << "BLUE             : " << counts[4] << endl;
+    if (n > 0) {
+        cout << "Average score    : " << (float)totalScore / n << endl;
+    }
+}
 // ---------- MAIN: test with 3 sample patients ----------
 int main() {
     Patient patients[3] = {
@@ -93,29 +141,28 @@ int main() {
         {2, "Sara",   30,  95, 120, 98, 37.0, 3, 0, 0},
         {3, "Hamza",  70, 105, 150, 93, 38.2, 6, 0, 0}
     };
+    int count = 3;
 
     // Calculate score and priority for each patient
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < count; i++) {
         Patient *p = &patients[i];
         p->score = calculateScore(p);
         p->priority = getPriority(p->score);
     }
 
-    
     // Sort so the most urgent patient is first
-    sortPatients(patients, 3);
+    sortPatients(patients, count);
 
-    // Print results
-    cout << left << setw(5) << "ID" << setw(10) << "Name"
-         << setw(6) << "Age" << setw(8) << "Score" << "Priority" << endl;
-    cout << "-------------------------------------------" << endl;
+    cout << "\n=== Waiting Queue ===" << endl;
+    printQueue(patients, count);
 
-    for (int i = 0; i < 3; i++) {
-        Patient *p = &patients[i];
-        cout << left << setw(5) << p->id << setw(10) << p->name
-             << setw(6) << p->age << setw(8) << p->score
-             << p->priority << " - " << priorityName(p->priority) << endl;
-    }
+    showStatistics(patients, count);
+
+    cout << "\n--- Treating next patient ---" << endl;
+    treatNext(patients, &count);
+
+    cout << "\n=== Waiting Queue ===" << endl;
+    printQueue(patients, count);
 
     return 0;
 }

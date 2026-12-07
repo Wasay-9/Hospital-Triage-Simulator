@@ -119,7 +119,9 @@ void showStatistics(const Patient *arr, int n) {
     int totalScore = 0;
 
     for (int i = 0; i < n; i++) {
-        counts[(arr + i)->priority - 1]++;
+        if ((arr + i)->priority >= 1 && (arr + i)->priority <= 5) {
+            counts[(arr + i)->priority - 1]++;
+        }
         totalScore += (arr + i)->score;
     }
 

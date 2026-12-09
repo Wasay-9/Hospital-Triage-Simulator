@@ -7,10 +7,6 @@
 #include <limits>
 using namespace std;
 
-// NOTE: This file does not define Patient or Wasay's functions.
-// main.cpp includes wasay.cpp first, then this file.
-// Do not compile this file alone.
-
 // ---------- FUNCTION 1: INTEGER INPUT VALIDATION ----------
 int readIntRange(string message, int minValue, int maxValue) {
     int value;

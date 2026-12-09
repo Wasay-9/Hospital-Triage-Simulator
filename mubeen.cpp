@@ -7,56 +7,9 @@
 #include <limits>
 using namespace std;
 
-const int MAX_PATIENTS = 100;
-
-struct Patient {
-    int id;
-    string name;
-    int age;
-    int heartRate;
-    int systolicBP;
-    int oxygen;
-    float temperature;
-    int painLevel;
-    int score;
-    int priority;
-};
-
-// ==================================================
-// TEMPORARY STAND-INS FOR WASAY'S FUNCTIONS
-// (Delete this whole block when joining with Wasay's real code)
-// ==================================================
-int calculateScore(const Patient *p) {
-    int s = 0;
-    if (p->heartRate > 120 || p->heartRate < 50) s += 2;
-    if (p->systolicBP < 90) s += 2;
-    if (p->oxygen < 92) s += 3;
-    if (p->temperature > 39.0f) s += 1;
-    s += p->painLevel / 4;
-    return s;
-}
-
-int getPriority(int score) {
-    if (score >= 5) return 1;
-    if (score >= 3) return 2;
-    return 3;
-}
-
-string priorityName(int priority) {
-    if (priority == 1) return "CRITICAL";
-    if (priority == 2) return "URGENT";
-    return "NORMAL";
-}
-
-void sortPatients(Patient *arr, int n) {
-    for (int i = 0; i < n - 1; i++)
-        for (int j = 0; j < n - i - 1; j++)
-            if (arr[j].score < arr[j + 1].score) {
-                Patient t = arr[j];
-                arr[j] = arr[j + 1];
-                arr[j + 1] = t;
-            }
-}
+// NOTE: This file does not define Patient or Wasay's functions.
+// main.cpp includes wasay.cpp first, then this file.
+// Do not compile this file alone.
 
 // ---------- FUNCTION 1: INTEGER INPUT VALIDATION ----------
 int readIntRange(string message, int minValue, int maxValue) {

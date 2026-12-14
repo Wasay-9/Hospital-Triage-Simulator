@@ -1,3 +1,4 @@
+
 // ==================================================
 // MUBEEN'S PART - PATIENT INPUT AND MANAGEMENT
 // ==================================================
@@ -7,6 +8,28 @@
 #include <limits>
 using namespace std;
 
+const int MAX_PATIENTS = 100;
+
+// ---------- PATIENT STRUCTURE ----------
+struct Patient {
+    int id;
+    string name;
+    int age;
+    int heartRate;
+    int systolicBP;
+    int oxygen;
+    float temperature;
+    int painLevel;
+    int score;
+    int priority;
+};
+
+// ---------- WASAY'S FUNCTION DECLARATIONS ----------
+int calculateScore(const Patient *p);
+int getPriority(int score);
+string priorityName(int priority);
+void sortPatients(Patient *arr, int n);
+
 // ---------- FUNCTION 1: INTEGER INPUT VALIDATION ----------
 int readIntRange(string message, int minValue, int maxValue) {
     int value;
@@ -14,8 +37,7 @@ int readIntRange(string message, int minValue, int maxValue) {
     while (true) {
         cout << message;
 
-        if (cin >> value && value >= minValue &&
-            value <= maxValue) {
+        if (cin >> value && value >= minValue && value <= maxValue) {
             return value;
         }
 
@@ -27,20 +49,17 @@ int readIntRange(string message, int minValue, int maxValue) {
 }
 
 // ---------- FUNCTION 2: DECIMAL INPUT VALIDATION ----------
-float readFloatRange(string message, float minValue,
-                     float maxValue) {
+float readFloatRange(string message, float minValue, float maxValue) {
     float value;
 
     while (true) {
         cout << message;
 
-        if (cin >> value && value >= minValue &&
-            value <= maxValue) {
+        if (cin >> value && value >= minValue && value <= maxValue) {
             return value;
         }
 
-        cout << "Invalid input! Please enter a valid value."
-             << endl;
+        cout << "Invalid input! Please enter a valid value." << endl;
 
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -66,13 +85,11 @@ void registerPatient(Patient *arr, int *n) {
         return;
     }
 
-    Patient p;
+    Patient p{};
 
-    cout << "\n========== PATIENT REGISTRATION =========="
-         << endl;
+    cout << "\n========== PATIENT REGISTRATION ==========" << endl;
 
-    p.id = readIntRange("Enter Patient ID (1-999999): ",
-                        1, 999999);
+    p.id = readIntRange("Enter Patient ID (1-999999): ", 1, 999999);
 
     if (idExists(arr, *n, p.id)) {
         cout << "This Patient ID already exists!" << endl;
@@ -97,14 +114,13 @@ void registerPatient(Patient *arr, int *n) {
         "Enter Heart Rate (20-250): ", 20, 250);
 
     p.systolicBP = readIntRange(
-        "Enter Systolic Blood Pressure (40-250): ",
-        40, 250);
+        "Enter Systolic Blood Pressure (40-250): ", 40, 250);
 
     p.oxygen = readIntRange(
         "Enter Oxygen Level (0-100): ", 0, 100);
 
     p.temperature = readFloatRange(
-        "Enter Temperature (25-45): ", 25.0, 45.0);
+        "Enter Temperature (25-45): ", 25.0f, 45.0f);
 
     p.painLevel = readIntRange(
         "Enter Pain Level (0-10): ", 0, 10);
@@ -117,7 +133,7 @@ void registerPatient(Patient *arr, int *n) {
     arr[*n] = p;
     (*n)++;
 
-    // Sort using Wasay's function
+    // Sort patients according to priority
     sortPatients(arr, *n);
 
     cout << "\nPatient Registered Successfully!" << endl;
@@ -140,8 +156,7 @@ void searchPatient(const Patient *arr, int n) {
 
         if (arr[i].id == id) {
 
-            cout << "\n========== PATIENT DETAILS =========="
-                 << endl;
+            cout << "\n========== PATIENT DETAILS ==========" << endl;
 
             cout << "Patient ID: " << arr[i].id << endl;
             cout << "Name: " << arr[i].name << endl;
@@ -179,3 +194,4 @@ void displayMenu() {
 
     cout << "====================================" << endl;
 }
+
